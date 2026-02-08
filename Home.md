@@ -1,1 +1,1 @@
-* [Migrating from all-in-one-event-calendar](digitaldonkey/open-source-event-calendar/wiki/migration-from-all‐in‐one‐event‐calendar)
+Check out user contributed documentation

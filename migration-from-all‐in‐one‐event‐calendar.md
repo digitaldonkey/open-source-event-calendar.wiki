@@ -25,7 +25,11 @@ define('OSEC_LEGACY_FEED_URIS', true)
 
 will provide the legacy Uris. 
 
-### Thanks
+### Fallback for serialized cost data
+
+Define `OSEC_LEGACY_COST_SERIALIZED=TRUE` to support the old storage format.
+
+(TBD #46)
 
 Thanks to [tosate](https://github.com/tosate) who did it first. [here](/digitaldonkey/open-source-event-calendar/issues/12)
 

@@ -27,9 +27,7 @@ will provide the legacy Uris.
 
 ### Fallback for serialized cost data
 
-Define `OSEC_LEGACY_COST_SERIALIZED=TRUE` to support the old storage format.
-
-([TBD #46](https://github.com/digitaldonkey/open-source-event-calendar/issues/46))
+Define `OSEC_LEGACY_COST_SERIALIZED=TRUE` to support the old storage format. ([TBD #46](https://github.com/digitaldonkey/open-source-event-calendar/issues/46))
 
 
 Thanks to [tosate](https://github.com/tosate) who did it first. [here](/digitaldonkey/open-source-event-calendar/issues/12)

@@ -2,7 +2,7 @@
 
 To migrate from *All in One Event Calendar* to *Open Source Event Calendar*:
 
-1. Disable the (but don't delete) the *All in One Event Calendar* plugin.
+1. Disable the *All in One Event Calendar* plugin, but don't delete it for now.
 2. Install the *Open Source Event Calendar* via WordPress, or manually.
 3. Enable the *Open Source Event Calendar*.
 

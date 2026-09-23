@@ -10,7 +10,7 @@ This is needed to prevent any potential conflict to occur. During the migration 
 
 ### Database Migration
 
-When *Open Source Event Calendar* is first installed, no events are initially displayed, one needs to migrate the database tables manually. Before modifying the database, create a full backup via `mysqldump` or `mariadbdump`. 
+When *Open Source Event Calendar* is first installed, no events are initially displayed, one needs to migrate the database tables manually. Before modifying the database using the following steps, create a full backup via `mysqldump`, `mariadbdump`, or any other tools.
 
 #### Review Tables
 

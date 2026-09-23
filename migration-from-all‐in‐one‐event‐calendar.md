@@ -118,7 +118,7 @@ Query OK, 569 rows affected (0.666 sec)
 Rows matched: 569  Changed: 569  Warnings: 0
 ```
 
-### Finalize Migration 
+### Finalizing Migration 
 
 The database migration is complete. After the database migration, *Open Source Event Calendar* should recognize all events created by the *All in One Event Calendar*. It's now safe to delete *All in One Event Calendar*.
 

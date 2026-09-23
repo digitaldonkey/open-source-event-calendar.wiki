@@ -14,9 +14,9 @@ When *Open Source Event Calendar* is first installed, no events are initially di
 
 #### Review Tables
 
-First, connect to your MySQL or MariaDB database with WordPress's database credential, switch to the WordPress database as the current active database via `USE DATABASE <name>;`. As an example, the server used here is MariaDB, and the WordPress database is named `wp`.
+First, connect to your MySQL or MariaDB database with WordPress's database credential, switch to the WordPress database as the current active database via `USE DATABASE <name>;`.
 
-First, review all tables:
+After switching to the database, review all tables first (as an example, the server used here is MariaDB, and the WordPress database is named `wp`).
 
 ```
 MariaDB [wp]> show tables;

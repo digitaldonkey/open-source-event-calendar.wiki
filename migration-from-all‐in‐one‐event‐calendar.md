@@ -107,7 +107,7 @@ After renaming tables, the migration is incomplete. *Open Source Event Calendar*
 One can review these posts via:
 
 ```
-MariaDB [wp]> SELECT wp_posts WHERE post_type='ai1ec_event';
+MariaDB [wp]> SELECT * FROM wp_posts WHERE post_type='ai1ec_event';
 ```
 
 If the data entries look correct, for all `ai1ec_event` posts, rewrite their `post_type` field to `osec_event_`. One can do this with the following SQL statement:

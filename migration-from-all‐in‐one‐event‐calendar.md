@@ -29,19 +29,25 @@ MariaDB [wp]> show tables;
 | wp_ai1ec_events                |
 | ...                            |
 | wp_osec_event_category_meta    |
+| wp_osec_event_feeds            |
 | wp_osec_event_instances        |
 | wp_osec_events                 |
 | ...                            |
 +--------------------------------+
-32 rows in set (0.003 sec)
+33 rows in set (0.003 sec)
 ```
 
-We can see the old tables created by *All in One Event Calendar*: `wp_ai1ec_event_category_meta`, `wp_ai1ec_event_feeds`, `wp_ai1ec_event_instances`, `wp_ai1ec_events`, and the newer tables created by *Open Source Event Calendar*: `wp_osec_event_category_meta`, `wp_osec_event_instances`, `wp_osec_events`.
+We can see the old tables created by *All in One Event Calendar*: `wp_ai1ec_event_category_meta`, `wp_ai1ec_event_feeds`, `wp_ai1ec_event_instances`, `wp_ai1ec_events`, and the newer tables created by *Open Source Event Calendar*: `wp_osec_event_category_meta`, `wp_osec_event_feeds`, `wp_osec_event_instances`, `wp_osec_events`.
+
+Note: Currently, due to a [compatibility problem](https://github.com/digitaldonkey/open-source-event-calendar/issues/84) on some database servers, `wp_osec_event_feeds` may not be created correctly. You should solve this problem first.
 
 Our goal is to rename all the older tables to newer ones. Since *Open Source Event Calendar* has empty tables, we can delete the newer tables first. Before doing so, ensure these tables are absolutely empty.
 
 ```
 MariaDB [wp]> SELECT * FROM wp_osec_event_category_meta;
+Empty set (0.006 sec)
+
+MariaDB [wp]> SELECT * FROM wp_osec_event_feeds;
 Empty set (0.006 sec)
 
 MariaDB [wp]> SELECT * FROM wp_osec_event_instances;
@@ -59,6 +65,9 @@ After checking, one can remove these empty new tables :
 MariaDB [wp]> DROP TABLE wp_osec_event_category_meta;
 Query OK, 0 rows affected (0.119 sec)
 
+MariaDB [wp]> DROP TABLE wp_osec_event_feeds;
+Query OK, 0 rows affected (0.041 sec)
+
 MariaDB [wp]> DROP TABLE wp_osec_event_instances;
 Query OK, 0 rows affected (0.045 sec)
 
@@ -74,30 +83,14 @@ Finally, rename all older tables to newer names:
 MariaDB [wp]> RENAME TABLE wp_ai1ec_event_category_meta TO wp_osec_event_category_meta;
 Query OK, 0 rows affected (0.060 sec)
 
+MariaDB [wp]> RENAME TABLE wp_ai1ec_event_feeds TO wp_osec_event_feeds;
+Query OK, 0 rows affected (0.051 sec)
+
 MariaDB [wp]> RENAME TABLE wp_ai1ec_event_instances TO wp_osec_event_instances;
 Query OK, 0 rows affected (0.053 sec)
 
 MariaDB [wp]> RENAME TABLE wp_ai1ec_events TO wp_osec_events;
 Query OK, 0 rows affected (0.048 sec)
-```
-
-#### Checking `wp_ai1ec_event_feeds`
-
-If your `wp_ai1ec_event_feeds` is non-empty, rename this table as well:
-
-```
-MariaDB [wp]> RENAME TABLE wp_ai1ec_event_feeds wp_osec_event_feeds;
-Query OK, 0 rows affected (0.049 sec)
-```
-
-On my machine, this table is empty. Because I didn't add any "event feeds" in my project. Since this table is empty, I've deleted it from my database. Do not delete this table if it's non-empty. 
-
-```
-MariaDB [wp]> SELECT * FROM wp_ai1ec_event_feeds;
-Empty set (0.003 sec)
-
-MariaDB [wp]> DROP TABLE wp_ai1ec_event_feeds;
-Query OK, 0 rows affected (0.049 sec)
 ```
 
 #### Changing `post_type` in `wp_posts`

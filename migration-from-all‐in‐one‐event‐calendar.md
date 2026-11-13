@@ -150,6 +150,8 @@ function osec_initiate_constants_local($osec_base_dir, $osec_base_url) {
 }
 ```
 
+## wp-config.php / wp-cli
+
 Alternatively, one can also define these variables via `wp-config.php`
 (manually or programmatically). This can be useful for automation with
 `wp cli`, which only supports modifying `wp-config.php`:

@@ -149,3 +149,13 @@ function osec_initiate_constants_local($osec_base_dir, $osec_base_url) {
     define('OSEC_LEGACY_FEED_URIS', true);
 }
 ```
+
+Alternatively, one can also define these variables via `wp-config.php`
+(manually or programmatically). This can be useful for automation with
+`wp cli`, which only supports modifying `wp-config.php`:
+
+    wp config set OSEC_LEGACY_COST_SERIALIZED true
+    wp config set OSEC_LEGACY_FEED_URIS true
+
+    wp plugin install open-source-event-calendar
+    wp plugin activate open-source-event-calendar
